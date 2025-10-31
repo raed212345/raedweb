@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب رائد الإلكتروني - حل واجبات الدبلوم المهني</title>
+    <style>
+        /* الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الهيدر */
+        header {
+            background-color: #000000;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo-text span {
+            color: #666666;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 2rem;
+        }
+        
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #cccccc;
+        }
+        
+        /* الهيرو */
+        .hero {
+            background: linear-gradient(135deg, #f8f8f8 0%, #e8e8e8 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-image {
+            flex: 0 0 200px;
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #000000;
+        }
+        
+        .hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #444444;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #333333;
+        }
+        
+        /* الأقسام */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #000000;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background-color: #000000;
+        }
+        
+        /* الخدمات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+        
+        /* الفرق بيننا */
+        .comparison {
+            background-color: #f0f0f0;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .us-card, .others-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .us-card h3, .others-card h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+        }
+        
+        .us-card h3 {
+            color: #000000;
+            border-color: #000000;
+        }
+        
+        .others-card h3 {
+            color: #666666;
+            border-color: #666666;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-right: 30px;
+        }
+        
+        .us-card .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        .others-card .feature-list li::before {
+            content: '✗';
+            position: absolute;
+            right: 0;
+            color: #666666;
+            font-weight: bold;
+        }
+        
+        /* الاتصال */
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-method {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            min-width: 250px;
+        }
+        
+        .contact-method .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+        
+        .phone-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000000;
+            direction: ltr;
+            display: block;
+            margin: 10px 0;
+        }
+        
+        .whatsapp-button {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f8f8f8;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            background-color: #000000;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-button:hover {
+            background-color: #333333;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-logo {
+            height: 40px;
+            width: auto;
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333333;
+        }
+        
+        /* responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero {
+                padding: 150px 0 60px;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="https://learn.eqrta.edu.jo/pluginfile.php/1/core_admin/logocompact/300x300/1734005385/QRTA%20LOGO%20HORIZONTAL.png" alt="شعار المنصة" class="logo-img">
+                    <div class="logo-text">مكتب <span>رائد الإلكتروني</span></div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#comparison">لماذا نحن؟</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- الهيرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>حل واجبات الدبلوم المهني قبل الخدمة وأثناء الخدمة باحترافية وجودة عالية</h1>
+                    <p>مكتب رائد الإلكتروني للخدمات التعلمية هو وجهتك المثالية نقدم لك دعماً أكاديمياً متكاملاً يشمل إعداد جميع أنواع الواجبات، كتابة المقالات الأكاديمية، وإعداد الأبحاث العلمية بجميع فروعها وفق شروط التعلمية المعتمدة من مختلف الجامعات.</p>
+                    <a href="#contact" class="cta-button">اطلب خدمتك الآن</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://privatejo.com/storage/3029/conversions/JUkG8RM9WIPnOxDw-thumb.jpg" alt="صورة أبوك" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الخدمات -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>حل الواجبات</h3>
+                    <p>نقوم بحل جميع واجبات الدبلوم المهني قبل الخدمة وأثناء الخدمة بدقة واحترافية مع الالتزام بمواعيد التسليم.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✍️</div>
+                    <h3>كتابة المقالات</h3>
+                    <p>كتابة المقالات الأكاديمية وفق المعايير العلمية وشروط الجامعات المختلفة.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>إعداد الأبحاث</h3>
+                    <p>إعداد الأبحاث العلمية بجميع فروعها مع المراجع العلمية الموثوقة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفرق بيننا -->
+    <section id="comparison" class="comparison">
+        <div class="container">
+            <h2 class="section-title">الفرق بيننا وبين الآخرين</h2>
+            <div class="comparison-grid">
+                <div class="us-card">
+                    <h3>نحن</h3>
+                    <ul class="feature-list">
+                        <li>حلول احترافية ومنظمة</li>
+                        <li>أسعار عادلة ومناسبة</li>
+                        <li>جودة عالية مضمونة</li>
+                        <li>التزام بمواعيد التسليم</li>
+                        <li>مراجعات وتعديلات مجانية</li>
+                        <li>فريق من أصحاب الخبرة والكفاءة</li>
+                        <li>عدم النصب والاحتيال</li>
+                        <li>دعم فني متواصل</li>
+                    </ul>
+                </div>
+                <div class="others-card">
+                    <h3>الآخرين</h3>
+                    <ul class="feature-list">
+                        <li>حلول غير احترافية</li>
+                        <li>أسعار مبالغ فيها</li>
+                        <li>جودة متدنية</li>
+                        <li>تأخير في التسليم</li>
+                        <li>رسوم إضافية على التعديلات</li>
+                        <li>فريق غير مؤهل</li>
+                        <li>احتمالية النصب</li>
+                        <li>دعم فني محدود أو معدوم</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الاتصال -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="icon">📞</div>
+                    <h3>اتصل مباشرة</h3>
+                    <span class="phone-number">0777184007</span>
+                </div>
+                <div class="contact-method">
+                    <div class="icon">💬</div>
+                    <h3>راسلنا على واتساب</h3>
+                    <a href="https://wa.me/0777184007" class="whatsapp-button" target="_blank">تواصل عبر واتساب</a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3 style="text-align: center; margin-bottom: 1.5rem;">أو اترك رسالة وسنقوم بالاتصال بك</h3>
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">نوع الخدمة المطلوبة</label>
+                        <select id="service" required>
+                            <option value="">اختر الخدمة</option>
+                            <option value="واجبات">حل الواجبات</option>
+                            <option value="مقالات">كتابة المقالات</option>
+                            <option value="ابحاث">إعداد الأبحاث</option>
+                            <option value="اخرى">خدمة أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">تفاصيل الطلب</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="https://learn.eqrta.edu.jo/pluginfile.php/1/core_admin/logocompact/300x300/1734005385/QRTA%20LOGO%20HORIZONTAL.png" alt="شعار المنصة" class="footer-logo">
+                    <h3>مكتب رائد الإلكتروني</h3>
+                    <p>وجهتك المثالية للخدمات التعلمية والدعم الأكاديمي المتكامل.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: #cccccc; text-decoration: none;">الرئيسية</a></li>
+                        <li><a href="#services" style="color: #cccccc; text-decoration: none;">خدماتنا</a></li>
+                        <li><a href="#comparison" style="color: #cccccc; text-decoration: none;">لماذا نحن؟</a></li>
+                        <li><a href="#contact" style="color: #cccccc; text-decoration: none;">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <p>📞 0777184007</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; مكتب رائد الإلكتروني 2023</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // نموذج الاتصال
+        document.getElementById('requestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            // إنشاء رسالة واتساب
+            const whatsappMessage = `الاسم: ${name}%0Aرقم الهاتف: ${phone}%0Aالخدمة: ${service}%0Aتفاصيل الطلب: ${message}`;
+            
+            // فتح واتساب مع الرسالة
+            window.open(`https://wa.me/0777184007?text=${whatsappMessage}`, '_blank');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('requestForm').reset();
+            
+            // رسالة تأكيد
+            alert('شكراً لك! سيتم توجيهك إلى واتساب لإكمال طلبك.');
+        });
+        
+        // التنقل السلس
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
